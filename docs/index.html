@@ -255,6 +255,40 @@ ul.task-list li input[type="checkbox"] {
   .cta .arrow { transition: transform 0.25s; }
   .cta:hover .arrow { transform: translateX(4px); }
 
+  .featured-desc strong { color: var(--ink); font-weight: 600; }
+  .stat-strip {
+    display: flex; gap: 0; margin: 0 0 16px;
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    background: var(--bg);
+  }
+  .stat {
+    flex: 1; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px;
+    border-left: 1px solid var(--line);
+  }
+  .stat:first-child { border-left: none; }
+  .stat-num {
+    font-family: var(--serif); font-size: 26px; line-height: 1;
+    color: var(--accent); letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .stat-lbl {
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-muted); line-height: 1.35;
+  }
+  .highlights {
+    list-style: none; margin: 0 0 18px; padding: 0;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .highlights li {
+    position: relative; padding-left: 18px;
+    font-size: 13px; color: var(--ink-soft); line-height: 1.5;
+  }
+  .highlights li::before {
+    content: ''; position: absolute; left: 2px; top: 0.6em;
+    width: 7px; height: 7px; border-radius: 2px; transform: rotate(45deg);
+    background: linear-gradient(135deg, var(--accent), var(--cyan));
+  }
+  .highlights b { color: var(--ink); font-weight: 600; }
+
   .featured-image {
     aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden;
     background: var(--bg-soft);
@@ -438,17 +472,32 @@ ul.task-list li input[type="checkbox"] {
 
     <article class="featured">
       <div class="featured-content">
-        <div class="featured-eyebrow">Vision Model &nbsp;·&nbsp; 2025</div>
+        <div class="featured-eyebrow">Vision Model &nbsp;·&nbsp; v4.1 &nbsp;·&nbsp; 2026</div>
         <h2>Ball Python<br>Morph Identifier</h2>
         <p class="featured-desc">
-          I had kept pet snakes for over ten years, so I built a classifier that identifies
-          the different morphs a ball python carries from a photo. Snakes are incredibly
-          cute and beautiful!
+          I have kept pet snakes for over ten years, so I built a model that identifies
+          the morphs a ball python carries from a photo. The v4.1 update grows it from 37 to
+          <strong>60 morphs</strong> and adds <strong>clutch screening</strong>: upload 2–12
+          hatchlings from the same clutch and it ranks which siblings look different, so breeders
+          know which babies to send for shed DNA testing first.
         </p>
+        <div class="stat-strip">
+          <div class="stat"><span class="stat-num">60</span><span class="stat-lbl">morphs</span></div>
+          <div class="stat"><span class="stat-num">93%</span><span class="stat-lbl">clutch AUROC,<br>DNA-verified</span></div>
+          <div class="stat"><span class="stat-num">0.5%</span><span class="stat-lbl">calibration error<br>(was 11%)</span></div>
+        </div>
+        <ul class="highlights">
+          <li><b>Sibling comparison.</b> A Transformer looks at the whole clutch at once and spots the +1-gene sibling 95% of the time on lab-confirmed clutches.</li>
+          <li><b>Multi-photo input.</b> Back, belly and head shots are pooled with learned view attention.</li>
+          <li><b>No background removal needed.</b> Trained on segmented snakes, then distilled to work on raw phone photos.</li>
+          <li><b>Genetics-aware.</b> Optional sire × dam Mendelian filter rules out impossible morphs; calibrated probabilities you can trust at face value.</li>
+        </ul>
         <div class="meta-row">
           <span class="tag">PyTorch</span>
+          <span class="tag">ConvNeXt</span>
+          <span class="tag">Transformer</span>
+          <span class="tag">Gradio</span>
           <span class="tag">Hugging Face</span>
-          <span class="tag">EfficientNet</span>
           <span class="status">Live</span>
           <span class="runs-count">· 10k+ RUNS</span>
         </div>
@@ -517,7 +566,7 @@ ul.task-list li input[type="checkbox"] {
 
     <div class="foot">
       <span>Vancouver · 49.28°N, 123.12°W</span>
-      <span>Last updated · Sep 2026</span>
+      <span>Last updated · Dec 2026</span>
     </div>
   </div>
 </div>
